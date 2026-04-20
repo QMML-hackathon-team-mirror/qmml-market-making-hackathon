@@ -23,9 +23,9 @@ Prizes were awarded on **Total P&L**, **Sortino Ratio**, and **Best Undergraduat
 
 Each notebook in [`codes/`](./codes/) tackles one of the 9 stocks in [`codes/hackathon_data/`](./codes/hackathon_data/). The pipeline per stock:
 
-1. **EDA** — `df.shape`, `df.describe()`, missingness, target range, feature correlations.
+1. **EDA** — `df.shape`, `df.describe()`, missingness, target range, correlation matrix (`df.corr()`) to guide feature selection.
 2. **Train/val split** — the test set is a single row with no label, so a local validation split was the only way to measure model quality before the live round.
-3. **Model selection per stock** — no one-size-fits-all: linear regression as a baseline, XGBoost / LightGBM / Ridge for non-linear structure, with careful overfitting checks on the small-n stocks (Stock 3 had 29 rows).
+3. **Forecasting model selection per stock** — no one-size-fits-all: linear regression and polynomial regression as baselines; Ridge and LASSO regularisation to handle multicollinearity and sparsity; MLP (scikit-learn), Keras, and PyTorch networks for non-linear structure. Careful overfitting checks on the small-n stocks (Stock 3 had 29 rows).
 4. **Spread calibration from RMSE** — validation RMSE was used as the uncertainty estimate. Spread width was sized off that: tighter when RMSE was low, wider when the model was visibly struggling. This was the core of staying alive as a Market Maker without being adversely selected.
 5. **Risk management** — even when confident, sizing was capped. 9 rounds is a marathon, and a single bad Market Maker round can end the competition.
 
@@ -59,7 +59,7 @@ qmml-market-making-hackathon/
 
 ## Stack
 
-Python · pandas · NumPy · scikit-learn · XGBoost · LightGBM · Matplotlib · Jupyter
+Python · pandas · NumPy · scikit-learn (LinearRegression, Ridge, LASSO, PolynomialFeatures, MLP) · SciPy · Matplotlib · seaborn · TensorFlow/Keras · PyTorch · Jupyter
 
 ## Key Takeaways
 
